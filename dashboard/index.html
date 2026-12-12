@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that record no token yet, ranked by what a launch could be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Snapshot summary"></section>
+
+<section class="panel model" aria-label="How the ranking works">
+  <h2>How the implied value is built</h2>
+  <p class="formula" id="formula"></p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <div class="seg" role="tablist" aria-label="Tier">
+    <button data-tier="all" class="on">All ranked</button>
+    <button data-tier="watchlist">Watchlist floor</button>
+    <button data-tier="above-floor">Above-floor finds</button>
+    <button data-tier="early">Early radar</button>
+  </div>
+  <label>Search <input id="q" type="search" placeholder="name, slug, chain..."></label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Implied value (rank)</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7d growth</option>
+      <option value="age">Time without token</option>
+      <option value="multiple">Implied multiple</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table class="board" id="board">
+    <thead>
+      <tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Age</th><th class="num">Implied value</th><th class="barcell">Relative size</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches those filters. Clear the search or pick another category.</p>
+</main>
+
+<section class="panel model" aria-label="Model detail">
+  <h2>Why the model is built this way</h2>
+  <div class="modelgrid">
+    <div>
+      <h3>Priced like listed peers</h3>
+      <p>Each category's multiple is the median market-cap/TVL of live protocols in that category in this snapshot, shrunk toward the global median when few peers exist. A lending protocol is priced like lending tokens that already trade — not by a flat guess.</p>
+    </div>
+    <div>
+      <h3>Size, growth, staying power</h3>
+      <p>A size decay stops giants winning on TVL alone. Seven-day growth is damped (one week is noisy), and maturity rewards protocols that have run a long time with no token — the longer the wait, the more a launch has to distribute.</p>
+    </div>
+    <div>
+      <h3>What is kept apart</h3>
+      <p>Live-token protocols are never ranked; they are the pricing evidence, listed below the board. Wrapped, staked and bridged claims on tokens that already trade are set aside, not ranked as future launches.</p>
+    </div>
+  </div>
+  <details class="peers">
+    <summary>Category peer multiples used by the model</summary>
+    <div id="peers"></div>
+  </details>
+</section>
+
+<section class="panel live" aria-label="Live tokens used as pricing evidence">
+  <h2>Already trading — the pricing evidence</h2>
+  <p class="note" id="livenote"></p>
+  <div class="livetable" id="live"></div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+  <p>Implied values are model estimates from the snapshot figures, not prices and not a prediction that a token will launch. A protocol recording no token in DefiLlama's data may still have one. Nothing here is financial advice; farming can lose money.</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <button class="close" id="close" aria-label="Close detail">×</button>
+  <div id="detail"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
